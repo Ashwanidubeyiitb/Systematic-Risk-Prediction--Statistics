@@ -1,0 +1,132 @@
+Ticker,Ticker_Clean,Sector,Industry,Group
+ABBOTINDIA.NS,ABBOTINDIA,Others,Others,Others
+ACC.NS,ACC,Cement,Cement,Cement Manufacturing
+ADANIPORTS.NS,ADANIPORTS,Infrastructure,Ports,Port Services
+ADANIPOWER.NS,ADANIPOWER,Power,Power Generation,Thermal Power
+AMBUJACEM.NS,AMBUJACEM,Cement,Cement,Cement Manufacturing
+APOLLOTYRE.NS,APOLLOTYRE,Others,Others,Others
+ARVIND.NS,ARVIND,Others,Others,Others
+ASHOKLEY.NS,ASHOKLEY,Automobile,Automobile,Automobile
+ATUL.NS,ATUL,Others,Others,Others
+AUROPHARMA.NS,AUROPHARMA,Others,Others,Others
+AXISBANK.NS,AXISBANK,Financial Services,Banks,Private Sector Bank
+BAJAJ-AUTO.NS,BAJAJ-AUTO,Automobile,2 & 3 Wheelers,2-Wheelers
+BAJAJFINSV.NS,BAJAJFINSV,Financial Services,Finance,Financial Services
+BAJFINANCE.NS,BAJFINANCE,Financial Services,Finance,NBFC
+BALKRISIND.NS,BALKRISIND,Others,Others,Others
+BANKBARODA.NS,BANKBARODA,Financial Services,Financial Services,Financial Services
+BANKINDIA.NS,BANKINDIA,Financial Services,Financial Services,Financial Services
+BATAINDIA.NS,BATAINDIA,Others,Others,Others
+BHARATFORG.NS,BHARATFORG,Others,Others,Others
+BHARTIARTL.NS,BHARTIARTL,Telecom,Telecom Services,Telecom Operator
+BIOCON.NS,BIOCON,Pharmaceuticals,Biotechnology,Biopharmaceuticals
+BLUESTARCO.NS,BLUESTARCO,Others,Others,Others
+BPCL.NS,BPCL,Oil & Gas,Refineries,Downstream
+BRIGADE.NS,BRIGADE,Others,Others,Others
+BRITANNIA.NS,BRITANNIA,FMCG,Food Products,Packaged Foods
+CANBK.NS,CANBK,Others,Others,Others
+CHOLAFIN.NS,CHOLAFIN,Others,Others,Others
+CIPLA.NS,CIPLA,Pharmaceuticals,Pharmaceuticals,Formulations
+COALINDIA.NS,COALINDIA,Metals & Mining,Coal,Mining
+COFORGE.NS,COFORGE,Information Technology,Information Technology,Information Technology
+COLPAL.NS,COLPAL,Others,Others,Others
+CYIENT.NS,CYIENT,Others,Others,Others
+DABUR.NS,DABUR,FMCG,Personal Care,Consumer Goods
+DEEPAKNTR.NS,DEEPAKNTR,Others,Others,Others
+DIVISLAB.NS,DIVISLAB,Pharmaceuticals,Pharmaceuticals,API & Formulations
+DLF.NS,DLF,Real Estate,Real Estate Development,Residential
+DRREDDY.NS,DRREDDY,Pharmaceuticals,Pharmaceuticals,Formulations
+EICHERMOT.NS,EICHERMOT,Automobile,2 & 3 Wheelers,2-Wheelers
+EMAMILTD.NS,EMAMILTD,Others,Others,Others
+ESCORTS.NS,ESCORTS,Automobile,Automobile,Automobile
+FEDERALBNK.NS,FEDERALBNK,Financial Services,Financial Services,Financial Services
+GAIL.NS,GAIL,Oil & Gas,Gas Distribution,Midstream
+GODREJCP.NS,GODREJCP,Others,Others,Others
+GODREJPROP.NS,GODREJPROP,Others,Others,Others
+GRASIM.NS,GRASIM,Cement,Cement & Textiles,Diversified
+HAVELLS.NS,HAVELLS,Consumer Durables,Electrical Equipment,Electricals
+HCLTECH.NS,HCLTECH,Information Technology,IT Services,IT Consulting
+HDFCBANK.NS,HDFCBANK,Financial Services,Banks,Private Sector Bank
+HEIDELBERG.NS,HEIDELBERG,Others,Others,Others
+HEROMOTOCO.NS,HEROMOTOCO,Automobile,2 Wheelers,2-Wheelers
+HINDALCO.NS,HINDALCO,Metals & Mining,Aluminium,Non-Ferrous Metals
+HINDPETRO.NS,HINDPETRO,Oil & Gas,Oil & Gas,Oil & Gas
+HINDUNILVR.NS,HINDUNILVR,FMCG,Personal Care,Consumer Goods
+HINDZINC.NS,HINDZINC,Oil & Gas,Oil & Gas,Oil & Gas
+ICICIBANK.NS,ICICIBANK,Financial Services,Banks,Private Sector Bank
+IDEA.NS,IDEA,Others,Others,Others
+IGL.NS,IGL,Oil & Gas,Oil & Gas,Oil & Gas
+INDUSINDBK.NS,INDUSINDBK,Financial Services,Financial Services,Financial Services
+INFY.NS,INFY,Information Technology,IT Services,IT Consulting
+IOC.NS,IOC,Oil & Gas,Refineries,Downstream
+IPCALAB.NS,IPCALAB,Others,Others,Others
+ITC.NS,ITC,FMCG,Diversified FMCG,Conglomerate
+JINDALSTEL.NS,JINDALSTEL,Others,Others,Others
+JKCEMENT.NS,JKCEMENT,Others,Others,Others
+JSWSTEEL.NS,JSWSTEEL,Metals & Mining,Iron & Steel,Integrated Steel
+KOTAKBANK.NS,KOTAKBANK,Financial Services,Banks,Private Sector Bank
+LICHSGFIN.NS,LICHSGFIN,Others,Others,Others
+LT.NS,LT,Infrastructure,Construction & Engineering,Conglomerate
+LUPIN.NS,LUPIN,Pharmaceuticals,Pharmaceuticals,Pharmaceuticals
+M&M.NS,M&M,Automobile,Passenger & Commercial Vehicles,4-Wheelers
+MAHABANK.NS,MAHABANK,Financial Services,Financial Services,Financial Services
+MARICO.NS,MARICO,Others,Others,Others
+MARUTI.NS,MARUTI,Automobile,Passenger Vehicles,4-Wheelers
+MOIL.NS,MOIL,Others,Others,Others
+MOTHERSON.NS,MOTHERSON,Others,Others,Others
+MPHASIS.NS,MPHASIS,Information Technology,Information Technology,Information Technology
+MRF.NS,MRF,Others,Others,Others
+MUTHOOTFIN.NS,MUTHOOTFIN,Others,Others,Others
+NATIONALUM.NS,NATIONALUM,Others,Others,Others
+NESTLEIND.NS,NESTLEIND,FMCG,Food Products,Packaged Foods
+NHPC.NS,NHPC,Others,Others,Others
+NMDC.NS,NMDC,Others,Others,Others
+NTPC.NS,NTPC,Power,Power Generation,Thermal Power
+OBEROIRLTY.NS,OBEROIRLTY,Others,Others,Others
+OFSS.NS,OFSS,Others,Others,Others
+OIL.NS,OIL,Others,Others,Others
+ONGC.NS,ONGC,Oil & Gas,Oil Exploration,Upstream
+PERSISTENT.NS,PERSISTENT,Information Technology,Information Technology,Information Technology
+PETRONET.NS,PETRONET,Oil & Gas,Oil & Gas,Oil & Gas
+PFC.NS,PFC,Others,Others,Others
+PHOENIXLTD.NS,PHOENIXLTD,Others,Others,Others
+PIDILITIND.NS,PIDILITIND,Others,Others,Others
+PNB.NS,PNB,Financial Services,Financial Services,Financial Services
+POWERGRID.NS,POWERGRID,Power,Power Transmission,Transmission
+PRESTIGE.NS,PRESTIGE,Others,Others,Others
+RADICO.NS,RADICO,Others,Others,Others
+RAMCOCEM.NS,RAMCOCEM,Others,Others,Others
+RAYMOND.NS,RAYMOND,Others,Others,Others
+RECLTD.NS,RECLTD,Others,Others,Others
+RELIANCE.NS,RELIANCE,Oil & Gas,Refineries,Integrated Oil & Gas
+SAIL.NS,SAIL,Others,Others,Others
+SBIN.NS,SBIN,Financial Services,Banks,Public Sector Bank
+SHOPERSTOP.NS,SHOPERSTOP,Others,Others,Others
+SHREECEM.NS,SHREECEM,Cement,Cement,Cement Manufacturing
+SHRIRAMFIN.NS,SHRIRAMFIN,Others,Others,Others
+SONATSOFTW.NS,SONATSOFTW,Others,Others,Others
+SRF.NS,SRF,Others,Others,Others
+SUNPHARMA.NS,SUNPHARMA,Pharmaceuticals,Pharmaceuticals,Formulations
+SYMPHONY.NS,SYMPHONY,Others,Others,Others
+TATACONSUM.NS,TATACONSUM,Automobile,Automobile,Automobile
+TATAELXSI.NS,TATAELXSI,Automobile,Automobile,Automobile
+TATAMOTORS.NS,TATAMOTORS,Automobile,Passenger & Commercial Vehicles,4-Wheelers
+TATAPOWER.NS,TATAPOWER,Power,Power Generation & Distribution,Integrated Power
+TATASTEEL.NS,TATASTEEL,Metals & Mining,Iron & Steel,Integrated Steel
+TCS.NS,TCS,Information Technology,IT Services,IT Consulting
+TECHM.NS,TECHM,Information Technology,IT Services,IT Consulting
+TITAN.NS,TITAN,Consumer Durables,Jewellery,Retail
+TORNTPHARM.NS,TORNTPHARM,Others,Others,Others
+TORNTPOWER.NS,TORNTPOWER,Others,Others,Others
+TRENT.NS,TRENT,Retail,Retail,Retail Chains
+TVSMOTOR.NS,TVSMOTOR,Automobile,2 Wheelers,2-Wheelers
+UBL.NS,UBL,Others,Others,Others
+ULTRACEMCO.NS,ULTRACEMCO,Cement,Cement,Cement Manufacturing
+UNIONBANK.NS,UNIONBANK,Financial Services,Financial Services,Financial Services
+VEDL.NS,VEDL,Metals & Mining,Diversified Metals,Mining
+VOLTAS.NS,VOLTAS,Consumer Durables,Air Conditioners,Home Appliances
+WHIRLPOOL.NS,WHIRLPOOL,Others,Others,Others
+WIPRO.NS,WIPRO,Information Technology,IT Services,IT Consulting
+^CNXIT,CNXIT,Others,Others,Others
+^NSEBANK,NSEBANK,Index,Bank Nifty,Sectoral Index
+^NSEI,NSEI,Index,Nifty 50,Benchmark Index

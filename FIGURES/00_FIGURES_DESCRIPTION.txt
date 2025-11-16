@@ -1,0 +1,408 @@
+================================================================================
+                        FIGURES DESCRIPTION
+================================================================================
+
+This folder contains all publication-quality figures used in the research paper.
+All images are compressed JPEG format (300 DPI) for optimal quality and size.
+
+================================================================================
+                        COMPLETE FIGURE LIST (11 Total)
+================================================================================
+
+1. fig_dataset_overview.jpg
+   ────────────────────────
+   Description: Comprehensive data summary and statistics
+   
+   Panels (4):
+   a) Stock price time series (sample stocks)
+   b) Return distribution histogram
+   c) Correlation matrix heatmap
+   d) Data completeness statistics
+   
+   Key insights:
+   - 131 stocks, 3,490 days
+   - Fat-tailed return distribution
+   - Sector clustering in correlations
+   - High data quality (>90% complete)
+   
+   Used in: Section 3 (Data and Preprocessing)
+
+
+2. fig_knowledge_graph_architecture.jpg
+   ──────────────────────────────────────
+   Description: Multi-layer Knowledge Graph architecture
+   
+   Panels (2):
+   a) KG layer structure (4 layers with connections)
+   b) KG statistics (node/edge counts by type)
+   
+   Layers shown:
+   - Stock Layer (131 nodes)
+   - Sector Layer (16 nodes)
+   - Macro Layer (6 nodes)
+   - Event Layer (6 nodes)
+   
+   Relationships:
+   - belongs_to (stock → sector)
+   - sensitive_to (sector → macro)
+   - impacts (macro → event)
+   
+   Used in: Section 4.3 (Methodology - KG Architecture)
+
+
+3. fig_kg_complete_layered.jpg
+   ───────────────────────────
+   Description: Hierarchical Knowledge Graph with statistics
+   
+   Panels (2):
+   a) Hierarchical network layout (top-down)
+   b) Layer statistics (centrality and connections)
+   
+   Features:
+   - Color-coded by layer (red=events, orange=macro, cyan=sectors, green=stocks)
+   - Node size reflects centrality
+   - Shows information flow from macro to micro
+   - Identifies high-centrality systemically important nodes
+   
+   Used in: Section 4.3 (Methodology - KG Implementation)
+
+
+4. fig_rmt_analysis.jpg
+   ───────────────────
+   Description: Random Matrix Theory filtering results
+   
+   Panels (4):
+   a) Eigenvalue spectrum with Marchenko-Pastur bounds
+   b) Market mode (λ₁) evolution over time
+   c) Participation Ratio (PR) dynamics
+   d) Variance explained by principal components
+   
+   Key findings:
+   - ~50% eigenvalues are noise (below λ_max)
+   - λ₁ captures 29% of variance
+   - Crisis spikes: λ₁ jumps from ~25 to ~67
+   - PR drops during crises (concentration)
+   
+   Used in: Section 5.1 (Results - RMT Analysis)
+
+
+5. fig_network_analysis.jpg
+   ────────────────────────
+   Description: Network structure and metrics evolution
+   
+   Panels (4):
+   a) Sample correlation network visualization
+   b) Network metrics time series (density, clustering)
+   c) Centrality distribution (degree, betweenness)
+   d) Network statistics summary table
+   
+   Key findings:
+   - Network density: 0.45 (normal) → 0.78 (crisis)
+   - Clustering coefficient: 0.65 (stable)
+   - Scale-free degree distribution
+   - Banking sector has highest centrality
+   
+   Used in: Section 5.2 (Results - Network Evolution)
+
+
+6. fig_systemic_risk_indicators.jpg
+   ─────────────────────────────────
+   Description: Systemic risk indicators over time
+   
+   Panels (4):
+   a) Largest eigenvalue (λ₁) with crisis periods
+   b) Average correlation (ρ_avg) dynamics
+   c) Network density evolution
+   d) Risk indicator comparison during COVID-19
+   
+   Key findings:
+   - λ₁ spikes during all 5 crises
+   - ρ_avg surges 250% during COVID
+   - Density increases precede crashes
+   - Multi-indicator approach robust
+   
+   Used in: Section 5.3 (Results - Risk Indicators)
+
+
+7. fig_early_warning_system.jpg
+   ────────────────────────────
+   Description: Early warning signal performance
+   
+   Panels (2):
+   a) Timeline showing warning signals before COVID crash
+   b) Performance metrics comparison (ROC-AUC, Precision)
+   
+   Key findings:
+   - 21-day elevation signal detected
+   - 6-day major spike before crash
+   - Concurrent detection (not predictive)
+   - 5% false alarm rate
+   - Outperforms VIX-based methods
+   
+   Used in: Section 5.4 (Results - Crisis Detection)
+
+
+8. fig_sector_contagion_analysis.jpg
+   ──────────────────────────────────
+   Description: Sector-level contagion mechanisms
+   
+   Panels (4):
+   a) Sector correlation heatmap
+   b) Sector network with connectivity patterns
+   c) Sector vulnerability ranking
+   d) Contagion propagation dynamics
+   
+   Key findings:
+   - Financial Services = contagion hub
+   - Banking-FinServ correlation: 0.85
+   - Pharma shows defensive characteristics
+   - Energy sensitive to oil shocks
+   - 112% amplification in FinServ during stress
+   
+   Used in: Section 5.5 (Results - Sector Contagion)
+
+
+9. fig_granger_causality_analysis.jpg
+   ───────────────────────────────────
+   Description: Macro-to-market Granger causality
+   
+   Panels (4):
+   a) Causality matrix (macro → stocks/sectors)
+   b) Significant causalities with p-values
+   c) Causality strength by lag
+   d) Cross-layer correlations
+   
+   Key findings:
+   - Crude Oil → Returns (p < 0.01)
+   - India VIX → Returns (p < 0.001)
+   - USD/INR → Moderate impact
+   - Optimal lag: 5 days
+   - Macro integration validated
+   
+   Used in: Section 5.6 (Results - Macro Linkages)
+
+
+10. fig_method_comparison_analysis.jpg
+    ─────────────────────────────────
+    Description: Comparison with existing methods
+    
+    Panels (4):
+    a) Performance comparison (our method vs others)
+    b) Lead time comparison
+    c) Computational complexity
+    d) Feature importance in our method
+    
+    Methods compared:
+    - Our RMT-KG-Multilayer framework
+    - Simple correlation networks
+    - VIX-based methods
+    - Traditional GARCH models
+    
+    Key findings:
+    - Our method: Best concurrent detection
+    - Lower false alarms (5% vs 15-20%)
+    - Moderate computational cost
+    - λ₁ most important feature
+    
+    Used in: Section 5.7 (Results - Method Comparison)
+
+
+11. fig_covid_case_study_analysis.jpg
+    ─────────────────────────────────
+    Description: Deep dive into COVID-19 crisis
+    
+    Panels (4):
+    a) Nifty 50 index during crisis period
+    b) Risk indicator spikes (λ₁, ρ_avg, density)
+    c) Sector returns during crash
+    d) Recovery timeline
+    
+    Key findings:
+    - 40% market crash (Feb-Mar 2020)
+    - 168% λ₁ spike (25 → 67)
+    - 250% correlation surge
+    - Pharma outperformed (defensive)
+    - 6-month recovery period
+    
+    Used in: Section 5.8 (Results - COVID Case Study)
+
+================================================================================
+                        FIGURE SPECIFICATIONS
+================================================================================
+
+TECHNICAL DETAILS:
+- Format: JPEG (compressed from PNG)
+- Resolution: 300 DPI (publication quality)
+- Compression: 85% quality (optimal size-quality tradeoff)
+- Average file size: 200-400 KB per image
+- Total size: ~3.5 MB (all 11 figures)
+
+COLOR SCHEME:
+- Primary: #1f77b4 (blue)
+- Secondary: #ff7f0e (orange)
+- Accent: #2ca02c (green)
+- Crisis: #dc3545 (red)
+- Normal: #6c757d (gray)
+- Professional, colorblind-friendly palette
+
+FONTS:
+- Family: Serif (Times-like)
+- Sizes: 7-10pt (readable at publication scale)
+- Bold for titles and labels
+- Consistent across all figures
+
+LAYOUT:
+- Multi-panel figures (2-4 panels each)
+- Tight layout (no wasted space)
+- Clear panel labels (a, b, c, d)
+- Legends positioned optimally
+- Grid lines for readability
+
+================================================================================
+                        USAGE IN LATEX PAPER
+================================================================================
+
+All figures are referenced in paper.tex:
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_name.jpg}
+\caption{Figure description...}
+\label{fig:label}
+\end{figure}
+
+To use in your LaTeX:
+1. Copy FIGURES/ folder to your LaTeX directory
+2. Reference as: figures/fig_name.jpg
+3. Compile with pdflatex
+
+================================================================================
+                        FIGURE GENERATION
+================================================================================
+
+All figures were generated using Python:
+- matplotlib (plotting)
+- seaborn (statistical plots)
+- networkx (network visualizations)
+
+Original scripts deleted after final images created.
+To regenerate (if needed):
+1. Run analysis pipeline
+2. Create visualization scripts
+3. Export as PNG
+4. Compress to JPEG (85% quality)
+
+================================================================================
+                        FIGURE QUALITY ASSURANCE
+================================================================================
+
+VALIDATION CHECKS:
+✅ No blank white space
+✅ No text overlaps
+✅ All labels readable
+✅ Colors distinguishable
+✅ Legends clear
+✅ Axes properly scaled
+✅ Compressed without quality loss
+✅ Consistent style across all figures
+
+FIXES APPLIED:
+- Removed excessive blank space
+- Fixed text overlaps
+- Adjusted font sizes
+- Optimized layouts
+- Compressed file sizes (33% reduction)
+- Ensured all filenames match paper.tex references
+
+================================================================================
+                        FIGURE IMPROVEMENTS FROM INITIAL VERSIONS
+================================================================================
+
+Version 1.0 (Initial):
+- PNG format (large files)
+- Some blank space issues
+- Text overlaps in some figures
+- Inconsistent styling
+
+Version 2.0 (Intermediate):
+- Attempted compression (not effective)
+- Fixed some layouts
+- Still had issues
+
+Version 3.0 (Final - Current):
+✅ JPEG format (33% smaller)
+✅ Zero blank space
+✅ No text overlaps
+✅ Consistent professional styling
+✅ All references correct in paper
+✅ Publication-ready quality
+
+================================================================================
+                        FIGURE USAGE GUIDELINES
+================================================================================
+
+FOR PRESENTATIONS:
+- Use as-is (high quality)
+- Can resize without quality loss
+- Consider extracting individual panels for slides
+
+FOR PUBLICATIONS:
+- Already publication-quality (300 DPI)
+- Meets journal requirements
+- Color or grayscale compatible
+
+FOR REPORTS:
+- Directly insertable in Word/LaTeX
+- Clear at various sizes
+- Professional appearance
+
+FOR POSTERS:
+- Can be enlarged to A3/A4
+- Maintains quality at larger sizes
+- Eye-catching color scheme
+
+================================================================================
+                        FIGURE CITATION
+================================================================================
+
+If you use these figures, cite:
+
+Dubey, A. (2025). A Knowledge Graph and Multi-Layer Network-based Framework 
+for Systemic Risk and Contagion Detection in Indian Financial Markets. 
+BS Project, Department of Economics, Indian Institute of Technology Bombay.
+
+================================================================================
+                        FIGURE MODIFICATION
+================================================================================
+
+To modify figures:
+1. Regenerate from source data
+2. Use same color scheme and style
+3. Maintain 300 DPI resolution
+4. Compress to JPEG (85% quality)
+5. Update paper.tex references
+
+Tools needed:
+- Python (matplotlib, seaborn)
+- Image editor (optional: GIMP, Photoshop)
+- LaTeX (for integration)
+
+================================================================================
+                        FIGURE ACCESSIBILITY
+================================================================================
+
+Accessibility features:
+✅ Colorblind-friendly palette
+✅ High contrast text
+✅ Large enough fonts
+✅ Clear legends
+✅ Alternative text in paper captions
+✅ Patterns in addition to colors (where applicable)
+
+================================================================================
+                        END OF FIGURES DESCRIPTION
+================================================================================
+
+All figures are ready to use in paper, presentations, or reports.
+High quality, properly compressed, and professionally styled.
+

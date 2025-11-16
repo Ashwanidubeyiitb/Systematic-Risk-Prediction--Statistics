@@ -1,0 +1,496 @@
+================================================================================
+                        HOW TO USE THIS PROJECT
+                        COMPLETE STEP-BY-STEP GUIDE
+================================================================================
+
+This guide will help you use this project folder for any purpose:
+- Running the analysis
+- Compiling the paper
+- Understanding the methodology
+- Extending the work
+- Sharing with collaborators
+
+================================================================================
+                        QUICK START (5 MINUTES)
+================================================================================
+
+STEP 1: Read the README
+──────────────────────
+open 00_README_START_HERE.txt
+
+This gives you the project overview.
+
+STEP 2: Check the Data
+─────────────────────
+cd DATA/
+ls -lh
+
+You should see:
+- stock_prices.csv (7.3 MB)
+- stock_returns.csv (8.8 MB)
+- macro_data.csv (275 KB)
+- sector_mapping.csv (7 KB)
+
+STEP 3: Run the Analysis
+────────────────────────
+cd CODE/
+pip install -r requirements.txt
+python3 main_pipeline.py
+
+Wait ~10 minutes for completion.
+
+STEP 4: Compile the Paper
+─────────────────────────
+cd PAPER/
+pdflatex paper.tex
+bibtex paper
+pdflatex paper.tex
+pdflatex paper.tex
+
+Output: paper.pdf
+
+STEP 5: View Results
+───────────────────
+open ../FIGURES/*.jpg
+open paper.pdf
+
+Done! You now have the complete project running.
+
+================================================================================
+                        DETAILED USAGE SCENARIOS
+================================================================================
+
+SCENARIO 1: I WANT TO UNDERSTAND THE PROJECT
+────────────────────────────────────────────
+
+Read in this order:
+1. 00_README_START_HERE.txt (overview)
+2. 01_PROJECT_CONTEXT.txt (complete background)
+3. DATA/00_DATA_DESCRIPTION.txt (data details)
+4. CODE/00_CODE_DESCRIPTION.txt (code details)
+5. FIGURES/00_FIGURES_DESCRIPTION.txt (figure explanations)
+6. PAPER/paper.tex (research paper)
+
+Time required: 1-2 hours
+
+
+SCENARIO 2: I WANT TO RUN THE ANALYSIS
+──────────────────────────────────────
+
+Prerequisites:
+- Python 3.9+
+- 8GB RAM minimum
+- 1GB free disk space
+
+Steps:
+1. Install dependencies:
+   cd CODE/
+   pip install -r requirements.txt
+
+2. Verify data:
+   cd ../DATA/
+   ls -lh
+   # Should see 4 CSV files
+
+3. Run pipeline:
+   cd ../CODE/
+   python3 main_pipeline.py
+
+4. Check results:
+   cd ../RESULTS/
+   ls -lh
+   # Should see .pkl and .csv files
+
+Time required: 10-15 minutes
+
+
+SCENARIO 3: I WANT TO COMPILE THE PAPER
+───────────────────────────────────────
+
+Prerequisites:
+- LaTeX distribution installed
+  * MacOS: MacTeX
+  * Windows: MiKTeX
+  * Linux: TeX Live
+
+Steps:
+1. Navigate to paper folder:
+   cd PAPER/
+
+2. First compilation:
+   pdflatex paper.tex
+   # Generates .aux files
+
+3. Process bibliography:
+   bibtex paper
+   # Processes references
+
+4. Second compilation:
+   pdflatex paper.tex
+   # Resolves citations
+
+5. Third compilation:
+   pdflatex paper.tex
+   # Finalizes references
+
+6. View PDF:
+   open paper.pdf
+
+Time required: 2-3 minutes
+
+
+SCENARIO 4: I WANT TO MODIFY THE ANALYSIS
+─────────────────────────────────────────
+
+To change parameters:
+1. Open CODE/main_pipeline.py
+2. Find CONFIGURATION section
+3. Modify parameters:
+   - WINDOW_SIZE = 60  # Change to 30, 90, etc.
+   - THRESHOLD = 0.3   # Change correlation threshold
+   - N_STOCKS = 131    # Use fewer stocks for testing
+
+4. Re-run:
+   python3 main_pipeline.py
+
+To add new indicators:
+1. Open CODE/systemic_risk_indicators.py
+2. Add new function:
+   def compute_new_indicator(returns):
+       # Your code here
+       return indicator_values
+
+3. Call from main_pipeline.py:
+   new_indicator = compute_new_indicator(returns)
+
+4. Save to results:
+   results['new_indicator'] = new_indicator
+
+
+SCENARIO 5: I WANT TO USE MY OWN DATA
+─────────────────────────────────────
+
+Replace data files:
+1. Stock prices:
+   - Format: CSV with Date column + stock columns
+   - Place in: DATA/stock_prices.csv
+
+2. Stock returns:
+   - Format: Same as prices but log returns
+   - Place in: DATA/stock_returns.csv
+
+3. Macro data:
+   - Format: CSV with Date + macro variable columns
+   - Place in: DATA/macro_data.csv
+
+4. Sector mapping:
+   - Format: CSV with Ticker, Sector columns
+   - Place in: DATA/sector_mapping.csv
+
+Then run:
+cd CODE/
+python3 main_pipeline.py
+
+
+SCENARIO 6: I WANT TO EXTEND THE METHODOLOGY
+────────────────────────────────────────────
+
+Add new module:
+1. Create new file in CODE/:
+   touch CODE/my_new_module.py
+
+2. Implement functions:
+   def my_new_analysis(data):
+       # Your innovative method
+       return results
+
+3. Import in main_pipeline.py:
+   from my_new_module import my_new_analysis
+
+4. Call in pipeline:
+   new_results = my_new_analysis(data)
+
+5. Save results:
+   new_results.to_csv('../RESULTS/new_results.csv')
+
+
+SCENARIO 7: I WANT TO CREATE NEW FIGURES
+────────────────────────────────────────
+
+Create visualization script:
+1. Create file:
+   touch CODE/create_my_figures.py
+
+2. Import libraries:
+   import matplotlib.pyplot as plt
+   import pandas as pd
+   import seaborn as sns
+
+3. Load results:
+   results = pd.read_csv('../RESULTS/risk_indicators.csv')
+
+4. Create plot:
+   plt.figure(figsize=(12, 6))
+   plt.plot(results['date'], results['eigenvalue'])
+   plt.title('My New Figure')
+   plt.savefig('../FIGURES/my_new_figure.jpg', dpi=300)
+
+5. Add to paper:
+   Edit PAPER/paper.tex and add figure reference
+
+
+SCENARIO 8: I WANT TO SHARE WITH COLLABORATORS
+──────────────────────────────────────────────
+
+Package for sharing:
+1. Compress folder:
+   cd /Users/ashwanidubey/Desktop/latex/
+   zip -r FINAL_PROJECT.zip FINAL_PROJECT_COMPLETE/
+
+2. Share via:
+   - Email (if <25MB)
+   - Google Drive / Dropbox
+   - GitHub repository
+   - USB drive
+
+3. Instructions for recipient:
+   - Unzip folder
+   - Read 00_README_START_HERE.txt
+   - Follow quick start guide
+
+
+SCENARIO 9: I WANT TO PUBLISH THIS WORK
+───────────────────────────────────────
+
+Prepare for journal submission:
+1. Choose target journal:
+   - Journal of Financial Econometrics
+   - Quantitative Finance
+   - Physica A (Econophysics)
+
+2. Download journal template:
+   - Get LaTeX template from journal website
+
+3. Adapt paper:
+   - Copy content from PAPER/paper.tex
+   - Format according to template
+   - Adjust length if needed
+
+4. Prepare supplementary materials:
+   - Code availability: Upload to GitHub
+   - Data availability: Describe sources
+   - Additional results: Create appendix
+
+5. Submit:
+   - Follow journal submission guidelines
+   - Upload PDF + source files
+   - Include cover letter
+
+
+SCENARIO 10: I WANT TO PRESENT THIS WORK
+────────────────────────────────────────
+
+Create presentation:
+1. Extract key figures:
+   - Use FIGURES/*.jpg in slides
+   - Focus on main results (Figures 4, 6, 7, 11)
+
+2. Structure (15-20 minutes):
+   Slide 1: Title and motivation
+   Slide 2: Research gap
+   Slide 3: Data overview (Figure 1)
+   Slide 4: Methodology overview
+   Slide 5: RMT filtering (Figure 4)
+   Slide 6: Knowledge graph (Figures 2-3)
+   Slide 7: Main results (Figure 6)
+   Slide 8: COVID case study (Figure 11)
+   Slide 9: Contributions and implications
+   Slide 10: Future work
+
+3. Practice:
+   - Rehearse timing
+   - Prepare for questions
+   - Have paper.pdf ready for reference
+
+================================================================================
+                        COMMON TASKS
+================================================================================
+
+TASK: Update data with new dates
+────────────────────────────────
+1. Download new data using yfinance
+2. Append to existing CSV files
+3. Re-run main_pipeline.py
+4. Recompile paper if results change
+
+TASK: Test with different window sizes
+──────────────────────────────────────
+1. Edit main_pipeline.py: WINDOW_SIZE = 30
+2. Run: python3 main_pipeline.py
+3. Compare results with WINDOW_SIZE = 60, 90
+4. Document findings
+
+TASK: Add more stocks
+────────────────────
+1. Download new stock data
+2. Add to stock_prices.csv and stock_returns.csv
+3. Update sector_mapping.csv
+4. Re-run analysis
+5. Update paper with new N
+
+TASK: Implement new risk indicator
+─────────────────────────────────
+1. Research indicator formula
+2. Implement in systemic_risk_indicators.py
+3. Compute in main_pipeline.py
+4. Visualize in new figure
+5. Discuss in paper
+
+TASK: Compare with another market
+─────────────────────────────────
+1. Download data for new market (e.g., S&P 500)
+2. Run same analysis
+3. Compare results
+4. Write comparative section in paper
+
+================================================================================
+                        TROUBLESHOOTING
+================================================================================
+
+PROBLEM: Python packages not installing
+SOLUTION:
+pip install --upgrade pip
+pip install -r requirements.txt --no-cache-dir
+
+PROBLEM: Out of memory error
+SOLUTION:
+- Use fewer stocks (edit main_pipeline.py)
+- Reduce window size
+- Close other applications
+- Use machine with more RAM
+
+PROBLEM: LaTeX compilation errors
+SOLUTION:
+- Install missing packages: sudo tlmgr install <package>
+- Check log file: paper.log
+- Comment out problematic sections temporarily
+
+PROBLEM: Figures not showing in PDF
+SOLUTION:
+- Check FIGURES/ folder exists
+- Verify figure filenames match paper.tex
+- Use absolute paths if needed
+
+PROBLEM: Results don't match paper
+SOLUTION:
+- Check data files are correct
+- Verify parameters match paper
+- Ensure using same random seed (if applicable)
+
+PROBLEM: Code runs too slowly
+SOLUTION:
+- Use smaller dataset for testing
+- Reduce number of rolling windows
+- Optimize code (vectorization)
+- Use parallel processing
+
+================================================================================
+                        BEST PRACTICES
+================================================================================
+
+BEFORE RUNNING:
+✅ Read documentation first
+✅ Check data files exist
+✅ Install all dependencies
+✅ Verify disk space available
+✅ Close unnecessary applications
+
+DURING RUNNING:
+✅ Monitor progress (check console output)
+✅ Don't interrupt mid-execution
+✅ Save intermediate results
+✅ Log any errors
+✅ Note runtime for future reference
+
+AFTER RUNNING:
+✅ Verify results make sense
+✅ Check output files created
+✅ Compare with expected results
+✅ Document any issues
+✅ Back up results
+
+FOR MODIFICATIONS:
+✅ Make copy of original first
+✅ Document changes made
+✅ Test incrementally
+✅ Version control (git)
+✅ Keep notes on what works
+
+FOR SHARING:
+✅ Include all necessary files
+✅ Provide clear instructions
+✅ Test on clean environment
+✅ Document dependencies
+✅ Include contact information
+
+================================================================================
+                        GETTING HELP
+================================================================================
+
+IF STUCK:
+1. Read relevant description file (00_*.txt)
+2. Check DOCUMENTATION/TROUBLESHOOTING.txt
+3. Review 01_PROJECT_CONTEXT.txt
+4. Search error message online
+5. Contact: [Add your email]
+
+USEFUL RESOURCES:
+- Python documentation: https://docs.python.org/
+- NetworkX docs: https://networkx.org/
+- LaTeX help: https://www.overleaf.com/learn
+- Stack Overflow: https://stackoverflow.com/
+
+================================================================================
+                        CHECKLIST FOR COMPLETION
+================================================================================
+
+PROJECT UNDERSTANDING:
+☐ Read all description files
+☐ Understand methodology
+☐ Know data sources
+☐ Familiar with code structure
+
+RUNNING ANALYSIS:
+☐ Installed dependencies
+☐ Verified data files
+☐ Ran main_pipeline.py successfully
+☐ Checked results in RESULTS/
+
+COMPILING PAPER:
+☐ Installed LaTeX
+☐ Added IIT Bombay logo
+☐ Compiled successfully
+☐ Reviewed paper.pdf
+
+VALIDATION:
+☐ Results match expectations
+☐ Figures look correct
+☐ Paper reads well
+☐ No errors or warnings
+
+READY FOR:
+☐ Supervisor review
+☐ Presentation
+☐ Journal submission
+☐ Archiving
+
+================================================================================
+                        END OF USAGE GUIDE
+================================================================================
+
+This project is complete and ready to use.
+Follow the scenarios above for your specific needs.
+For questions, refer to documentation or contact author.
+
+Good luck with your research! 🚀
+

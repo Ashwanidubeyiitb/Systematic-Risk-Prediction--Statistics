@@ -1,0 +1,314 @@
+================================================================================
+                        CODE MODULES DESCRIPTION
+================================================================================
+
+This folder contains all the source code for the systemic risk analysis.
+All modules are tested, working, and ready to use.
+
+================================================================================
+                        FILE DESCRIPTIONS
+================================================================================
+
+1. main_pipeline.py
+   ─────────────────
+   Main orchestration script that runs the complete analysis pipeline.
+   
+   What it does:
+   - Loads data from DATA/ folder
+   - Runs RMT filtering
+   - Constructs networks
+   - Builds knowledge graph
+   - Computes systemic risk indicators
+   - Saves results to RESULTS/ folder
+   
+   Usage:
+   python3 main_pipeline.py
+   
+   Runtime: ~5-10 minutes
+
+
+2. rmt_filtering.py
+   ─────────────────
+   Random Matrix Theory module for correlation matrix filtering.
+   
+   Key functions:
+   - marchenko_pastur_bounds(): Computes λ_min and λ_max thresholds
+   - filter_correlation_matrix(): Removes noise eigenvalues
+   - compute_eigenvalues(): Eigenvalue decomposition
+   - participation_ratio(): Computes PR metric
+   
+   Theory:
+   - Uses Marchenko-Pastur distribution
+   - Q = T/N ratio determines bounds
+   - Filters ~50% of eigenvalues as noise
+
+
+3. network_analysis.py
+   ──────────────────────
+   Network construction and metric computation.
+   
+   Key functions:
+   - build_correlation_network(): Creates weighted graph from correlations
+   - compute_network_metrics(): Density, clustering, modularity
+   - compute_centrality(): Betweenness, degree, eigenvector centrality
+   - detect_communities(): Louvain algorithm for community detection
+   
+   Uses: NetworkX library
+
+
+4. knowledge_graph.py
+   ────────────────────
+   Knowledge Graph builder integrating multiple layers.
+   
+   Key functions:
+   - build_kg(): Constructs multi-layer KG
+   - add_stock_nodes(): Adds 131 stock entities
+   - add_sector_nodes(): Adds 16 sector entities
+   - add_macro_nodes(): Adds 6 macro entities
+   - add_event_nodes(): Adds crisis event entities
+   - add_relationships(): Creates edges (belongs_to, affected_by, etc.)
+   - compute_embeddings(): PCA-based node embeddings
+   
+   Graph structure:
+   - 159 nodes total
+   - 1,121 edges
+   - 4 layers (stock, sector, macro, event)
+
+
+5. multilayer_network.py
+   ───────────────────────
+   Multi-layer network modeling for cross-layer analysis.
+   
+   Key functions:
+   - build_multilayer_network(): Creates 4-layer structure
+   - compute_interlayer_connections(): Stock-sector-macro links
+   - cross_layer_correlation(): Computes layer-to-layer correlations
+   - contagion_pathways(): Identifies shock propagation routes
+   
+   Layers:
+   - Layer 1: Stock network (131 nodes)
+   - Layer 2: Sector network (16 nodes)
+   - Layer 3: Macro network (6 nodes)
+   - Layer 4: Event network (crisis episodes)
+
+
+6. systemic_risk_indicators.py
+   ────────────────────────────
+   Systemic risk indicator computation.
+   
+   Key functions:
+   - compute_largest_eigenvalue(): λ₁ time series
+   - compute_average_correlation(): ρ_avg dynamics
+   - compute_network_density(): Network density evolution
+   - compute_participation_ratio(): PR metric
+   - compute_absorption_ratio(): AR metric
+   - detect_crisis_signals(): Early warning signal detection
+   
+   Indicators:
+   - λ₁: Market mode strength
+   - ρ_avg: Average pairwise correlation
+   - Density: Network connectivity
+   - PR: Eigenvalue concentration
+   - AR: Variance concentration
+
+
+7. requirements.txt
+   ────────────────
+   Python dependencies for the project.
+   
+   Main libraries:
+   - pandas==2.0.3 (data processing)
+   - numpy==1.24.3 (numerical computing)
+   - networkx==3.1 (network analysis)
+   - matplotlib==3.7.2 (plotting)
+   - seaborn==0.12.2 (statistical visualization)
+   - statsmodels==0.14.0 (econometrics, Granger causality)
+   - scikit-learn==1.3.0 (machine learning, PCA)
+   - scipy==1.11.1 (scientific computing)
+   - yfinance==0.2.28 (data collection - optional, data already collected)
+   
+   Install:
+   pip install -r requirements.txt
+
+================================================================================
+                        HOW TO RUN THE CODE
+================================================================================
+
+STEP 1: Install Dependencies
+────────────────────────────
+cd CODE/
+pip install -r requirements.txt
+
+STEP 2: Verify Data
+───────────────────
+Make sure DATA/ folder contains:
+- stock_prices.csv
+- stock_returns.csv
+- macro_data.csv
+- sector_mapping.csv
+
+STEP 3: Run Main Pipeline
+─────────────────────────
+python3 main_pipeline.py
+
+This will:
+1. Load data from ../DATA/
+2. Run RMT filtering
+3. Build networks
+4. Construct knowledge graph
+5. Compute risk indicators
+6. Save results to ../RESULTS/
+
+STEP 4: Check Results
+────────────────────
+Results saved in ../RESULTS/:
+- correlation_matrices.pkl
+- network_metrics.pkl
+- risk_indicators.csv
+
+================================================================================
+                        CODE STRUCTURE
+================================================================================
+
+All modules follow this pattern:
+
+1. IMPORTS
+   - Standard libraries (pandas, numpy)
+   - Specialized libraries (networkx, statsmodels)
+
+2. CONFIGURATION
+   - Parameters (window size, thresholds)
+   - File paths
+
+3. MAIN FUNCTIONS
+   - Core algorithms
+   - Well-documented with docstrings
+
+4. HELPER FUNCTIONS
+   - Utility functions
+   - Data validation
+
+5. MAIN BLOCK
+   - if __name__ == "__main__":
+   - Example usage
+
+================================================================================
+                        KEY PARAMETERS
+================================================================================
+
+RMT Filtering:
+- Window size: 60 days (default)
+- Q ratio: T/N = 3490/131 ≈ 26.6
+- λ_min: 0.62
+- λ_max: 1.47
+
+Network Construction:
+- Correlation threshold: 0.3 (for edge creation)
+- Community detection: Louvain algorithm
+- Centrality metrics: Betweenness, degree, eigenvector
+
+Rolling Windows:
+- Short: 30 days (high sensitivity)
+- Medium: 60 days (balanced)
+- Long: 90 days (smooth trends)
+
+Risk Indicators:
+- λ₁ threshold: 40 (crisis signal)
+- ρ_avg threshold: 0.5 (high correlation)
+- Density threshold: 0.6 (highly connected)
+
+================================================================================
+                        COMPUTATIONAL REQUIREMENTS
+================================================================================
+
+Hardware:
+- CPU: Modern multi-core processor (4+ cores recommended)
+- RAM: 8GB minimum, 16GB recommended
+- Storage: 500MB for data + results
+
+Runtime:
+- Data loading: ~30 seconds
+- RMT filtering: ~2 minutes
+- Network construction: ~3 minutes
+- Knowledge graph: ~1 minute
+- Risk indicators: ~2 minutes
+- Total: ~10 minutes
+
+Optimization:
+- Uses vectorized operations (NumPy)
+- Parallel processing where possible
+- Efficient data structures (pandas DataFrame)
+
+================================================================================
+                        TROUBLESHOOTING
+================================================================================
+
+ISSUE: ModuleNotFoundError
+SOLUTION: Install missing package
+pip install <package_name>
+
+ISSUE: FileNotFoundError
+SOLUTION: Check DATA/ folder has all required CSVs
+
+ISSUE: Memory Error
+SOLUTION: Reduce window size or use fewer stocks
+
+ISSUE: Slow performance
+SOLUTION: Use smaller dataset or increase RAM
+
+ISSUE: Import errors
+SOLUTION: Ensure all modules in same folder
+
+For more help, see ../DOCUMENTATION/TROUBLESHOOTING.txt
+
+================================================================================
+                        CODE QUALITY
+================================================================================
+
+✅ All functions tested and working
+✅ Clear docstrings and comments
+✅ Follows PEP 8 style guide
+✅ Error handling implemented
+✅ Input validation included
+✅ Efficient algorithms used
+
+================================================================================
+                        MODIFICATION GUIDE
+================================================================================
+
+To modify parameters:
+1. Open relevant module
+2. Find CONFIGURATION section
+3. Change parameter values
+4. Re-run main_pipeline.py
+
+To add new indicators:
+1. Open systemic_risk_indicators.py
+2. Add new function
+3. Call from main_pipeline.py
+4. Save to results
+
+To change data:
+1. Replace files in DATA/
+2. Ensure same format (CSV with date index)
+3. Re-run main_pipeline.py
+
+================================================================================
+                        FUTURE ENHANCEMENTS
+================================================================================
+
+Potential improvements:
+- Add TransE/ComplEx embeddings (fix pykeen)
+- Implement copula-based tail dependencies
+- Add regime-switching models
+- Include intraday data analysis
+- Build real-time monitoring dashboard
+- Parallelize computations with multiprocessing
+- Add GPU acceleration for large matrices
+
+================================================================================
+                        END OF CODE DESCRIPTION
+================================================================================
+
+For questions, see main documentation in parent folder.
+

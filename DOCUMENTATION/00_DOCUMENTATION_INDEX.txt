@@ -1,0 +1,79 @@
+================================================================================
+                        DOCUMENTATION INDEX
+================================================================================
+
+This folder contains additional technical documentation for the project.
+
+================================================================================
+                        AVAILABLE DOCUMENTS
+================================================================================
+
+1. 00_DOCUMENTATION_INDEX.txt (This file)
+   Overview of all documentation
+
+2. METHODOLOGY_DETAILS.txt
+   Detailed technical explanations of:
+   - Random Matrix Theory mathematics
+   - Network construction algorithms
+   - Knowledge Graph formalization
+   - Risk indicator computations
+   - Statistical tests used
+
+3. RESULTS_SUMMARY.txt
+   Summary of all key findings:
+   - Crisis detection performance
+   - COVID-19 case study details
+   - Sector contagion analysis
+   - Macro linkages
+   - Method comparisons
+
+4. TROUBLESHOOTING.txt
+   Common issues and solutions:
+   - Installation problems
+   - Runtime errors
+   - Data issues
+   - Compilation errors
+   - Performance optimization
+
+================================================================================
+                        HOW TO USE THIS DOCUMENTATION
+================================================================================
+
+FOR TECHNICAL DETAILS:
+Read METHODOLOGY_DETAILS.txt for deep dive into algorithms and equations
+
+FOR RESULTS INTERPRETATION:
+Read RESULTS_SUMMARY.txt for comprehensive findings summary
+
+FOR PROBLEM SOLVING:
+Read TROUBLESHOOTING.txt when encountering issues
+
+FOR GENERAL OVERVIEW:
+Read main folder files (00_README, 01_PROJECT_CONTEXT, 02_HOW_TO_USE)
+
+================================================================================
+                        DOCUMENTATION HIERARCHY
+================================================================================
+
+Level 1 (Quick Start):
+→ 00_README_START_HERE.txt
+
+Level 2 (Understanding):
+→ 01_PROJECT_CONTEXT.txt
+→ 02_HOW_TO_USE.txt
+
+Level 3 (Detailed):
+→ CODE/00_CODE_DESCRIPTION.txt
+→ DATA/00_DATA_DESCRIPTION.txt
+→ FIGURES/00_FIGURES_DESCRIPTION.txt
+→ PAPER/00_PAPER_DESCRIPTION.txt
+
+Level 4 (Advanced):
+→ DOCUMENTATION/METHODOLOGY_DETAILS.txt
+→ DOCUMENTATION/RESULTS_SUMMARY.txt
+→ DOCUMENTATION/TROUBLESHOOTING.txt
+
+================================================================================
+                        END OF INDEX
+================================================================================
+

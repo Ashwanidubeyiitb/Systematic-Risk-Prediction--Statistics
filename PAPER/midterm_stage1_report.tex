@@ -1,0 +1,668 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[margin=1in]{geometry}
+\usepackage{graphicx}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{natbib}
+\usepackage{float}
+\usepackage{caption}
+\usepackage{subcaption}
+
+\begin{document}
+
+% Custom Title Page
+\begin{titlepage}
+\centering
+
+\vspace*{1cm}
+
+% Title
+{\LARGE\bfseries Systemic Risk Analysis in Indian Financial Markets\\[0.3cm]
+using Multi-Layer Networks and Knowledge Graphs\par}
+
+\vspace{1cm}
+
+% Project Type
+{\large\bfseries BS Project - II\par}
+
+\vspace{0.3cm}
+
+% Course Code
+{[EC 497]\par}
+
+\vspace{1cm}
+
+% Author
+{\itshape by\par}
+
+\vspace{0.3cm}
+
+{\large\bfseries Ashwani Dubey\par}
+
+\vspace{0.2cm}
+
+{[Roll No: 22B3024]\par}
+
+\vspace{1.5cm}
+
+% Supervisor
+{Faculty Supervisor:\par}
+
+\vspace{0.2cm}
+
+{\large\bfseries Prof. Puja Padhi\par}
+
+\vspace{2cm}
+
+% Logo
+
+\includegraphics[width=0.25\textwidth]{logo.png}
+\vspace{1cm}
+
+% Department and Institution
+{\large\bfseries Department of Economics\par}
+
+\vspace{0.3cm}
+
+{\large\bfseries Indian Institute of Technology Bombay\par}
+
+\vfill
+
+% Date
+{\large November 2025\par}
+
+\end{titlepage}
+
+\newpage
+
+\tableofcontents
+\newpage
+
+\section{Introduction}
+
+\subsection{Background and Motivation}
+
+Financial markets are characterized by complex interconnections among various entities including individual stocks, sectors, macroeconomic indicators, and market events. The 2008 global financial crisis and the 2020 COVID-19 pandemic demonstrated how shocks can propagate rapidly through financial networks, leading to systemic failures. Traditional risk measurement approaches, which focus on individual asset risks, often fail to capture these network-level dependencies and cascade effects.
+
+In the Indian context, understanding systemic risk is particularly crucial given:
+\begin{itemize}
+    \item Increasing integration with global financial markets
+    \item Growing retail investor participation (especially post-2020)
+    \item Sensitivity to global commodity prices (oil, gold) and exchange rates
+    \item Impact of domestic monetary policy on specific sectors
+    \item Recent market volatility events (2016 demonetization, 2020 COVID-19 crash)
+\end{itemize}
+
+\subsection{Research Objectives}
+
+This study aims to develop a comprehensive framework for analyzing systemic risk in Indian equity markets by addressing the following objectives:
+
+\begin{enumerate}
+    \item \textbf{Network Construction:} Build multi-layer financial networks that capture relationships among stocks, sectors, macroeconomic variables, and market events.
+    
+    \item \textbf{Risk Quantification:} Apply Random Matrix Theory (RMT) and network-based metrics to quantify systemic risk and identify periods of elevated vulnerability.
+    
+    \item \textbf{Knowledge Graph Development:} Create an interpretable Knowledge Graph that explicitly represents entities and their relationships, enabling causal reasoning and impact analysis.
+    
+    \item \textbf{Cross-Layer Analysis:} Investigate how shocks propagate across different layers of the financial system (micro to macro level).
+    
+    \item \textbf{Early Warning System:} Develop indicators that can potentially signal emerging systemic stress in advance of major market disruptions.
+\end{enumerate}
+
+\subsection{Central Research Question}
+
+Bringing these objectives together, the central research question guiding this study is:
+
+\begin{quote}
+\textit{Can the integration of RMT-filtered correlation networks, multi-layer network analysis, and knowledge graph representations enhance the detection and interpretability of systemic risk in Indian equity markets?}
+\end{quote}
+
+\subsection{Research Questions}
+
+\begin{enumerate}
+    \item How do correlations among Indian stocks evolve during crisis periods compared to normal times?
+    \item Which sectors are most central to systemic risk transmission in India?
+    \item What is the causal relationship between macroeconomic variables and sectoral performance?
+    \item Can network-based indicators provide early warning signals for market stress?
+    \item How do shocks propagate across different layers of the financial network?
+\end{enumerate}
+
+
+
+% \newpage
+\section{Literature Review}
+
+\subsection{Systemic Risk and Financial Networks}
+
+The concept of systemic risk has evolved significantly since the 2008 financial crisis. A large body of work shows that network structure can either dampen or amplify shocks, and that highly interconnected financial systems may become fragile under large disturbances. Network-based measures of connectedness and centrality have therefore become standard tools for identifying systemically important institutions and understanding contagion channels.
+
+\subsection{Random Matrix Theory in Finance}
+
+Random Matrix Theory (RMT) provides a rigorous way to separate genuine correlations from noise in large covariance matrices. \cite{Laloux1999} first applied RMT to stock returns, demonstrating that most eigenvalues of empirical correlation matrices fall within Marchenko–Pastur bounds and therefore represent noise. \cite{Plerou2002} showed that eigenvalues outside these bounds, particularly the largest eigenvalue, capture meaningful market and sector modes—making spectral analysis a natural tool for systemic risk measurement. Extending this idea, \cite{Zheng2012} use principal components of US sector indices and show that sharp changes in the variance share of the first component provide early-warning signals of major market crises.
+
+\subsection{Multi-Layer Networks and Early Warning Indicators}
+
+Recent work emphasizes that financial systems are inherently multi-layered, with stocks, sectors, macro variables, and events interacting simultaneously rather than in isolation. In parallel, principal-components-based indicators and eigenvalue dynamics have been proposed as early warning tools, since a small number of dominant factors often emerge before crises. Together, these ideas motivate a combined RMT–network approach that tracks both the structure and concentration of risk over time.
+
+\subsection{Evidence from Indian Markets}
+
+For India specifically, \cite{Das2019} analyze equity market networks and find that network density and connectedness rise 1–3 months before major downturns, indicating growing systemic vulnerability. \cite{Sharma2020} focus on the COVID-19 period and show that cross-asset (stock–bond–forex) connectivity in Indian markets increases sharply during stress, underscoring the need for a multi-layer perspective in emerging markets. Earlier, \cite{Sinha2007} used cross-correlations and RMT on NSE stocks (1996–2006) and found a very strong market mode but unusually weak sectoral clustering compared to developed markets, suggesting limited diversification benefits. More recently, \cite{Kulkarni2024} apply topological data analysis and geometry-inspired network measures to NIFTY and SENSEX, while \cite{Pawanesh2025} use communicability-based metrics on NSE data; both studies document high interconnectedness and show that geometry/communicability-based indicators capture Indian crisis regimes more robustly than simple correlation or shortest-path measures.
+
+\subsection{Research Gaps}
+
+Despite these contributions, several gaps remain:
+
+\begin{enumerate}
+    \item \textbf{Limited Emerging Market Evidence:} Most RMT and multi-layer network studies focus on US or European markets; Indian equity markets receive comparatively less attention.
+    \item \textbf{Methodological Fragmentation:} RMT, network analysis, and early warning indicators are often applied separately rather than within a unified framework.
+    \item \textbf{Interpretability:} Existing models rarely provide interpretable contagion pathways that regulators can directly act upon.
+    \item \textbf{Cross-Layer Contagion:} Few studies connect stock-, sector-, and macro-level dynamics in a single multi-layer architecture for India.
+\end{enumerate}
+
+This study addresses these gaps by combining RMT-filtered correlation analysis, multi-layer networks, and an interpretable knowledge graph tailored to Indian equity markets.
+
+\subsection{Summary of Key Literature and Research Gaps}
+
+To focus on the most relevant contributions for this project, Table~\ref{tab:lit_summary} summarizes a curated set of core studies, their key findings, and the remaining gaps that motivate our framework for the Indian market.
+
+\begin{table}[H]
+\centering
+\caption{Summary of Selected Studies and Research Gaps}
+\label{tab:lit_summary}
+\begin{tabular}{p{3cm} p{3cm} p{4cm} p{4cm}}
+\toprule
+\textbf{Study} & \textbf{Market / Context} & \textbf{Key Finding} & \textbf{Gap for This Project} \\
+\midrule
+Allen \& Gale (2000) & Theoretical banking networks & Network structure can both stabilize and amplify shocks; complete networks are robust to small shocks, fragile to large ones. & No empirical application to Indian equity markets; does not integrate RMT or multi-layer structure. \\
+\midrule
+Billio et al. (2012) & US finance and insurance sectors & Network-based connectedness measures identify systemically important institutions better than size-based metrics. & Focused on developed markets and institutions; limited sectoral and macro integration for India. \\
+\midrule
+Laloux et al. (1999) & Developed equity markets & Random Matrix Theory filters noise from correlation matrices, improving estimation of true dependencies. & RMT not combined with multilayer networks or knowledge graphs; very limited evidence for Indian markets. \\
+\midrule
+Plerou et al. (2002) & Global stock markets & Largest eigenvalue captures market mode; intermediate eigenvalues reflect sector structure. & Spectral insights not linked to a practical early-warning system or Indian sectoral contagion. \\
+\midrule
+Battiston et al. (2016) & Multi-layer financial networks & Multi-layer networks reveal cross-layer feedback that can amplify systemic risk. & Lacks application to Indian equities and does not incorporate interpretable knowledge graph representation. \\
+\midrule
+Kritzman et al. (2011) & Global equity and credit & Absorption ratio based on principal components acts as an early warning indicator. & Uses PCA rather than RMT-informed spectra and is not tailored to Indian regulatory or sectoral context. \\
+\midrule
+Das \& Uppal (2019) & Indian equity market & Network density increases before major downturns, indicating rising systemic risk. & Uses single-layer networks without RMT filtering or explicit multi-layer / KG integration. \\
+\midrule
+Sharma \& Banerjee (2021) & India during COVID-19 & COVID-19 increases cross-asset connectivity in Indian markets. & Crisis-specific and cross-asset; does not build a unified, long-horizon systemic risk framework. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+% \newpage
+\section{Data and Variables}
+
+\subsection{Dataset Overview}
+
+The analysis will utilize multiple data sources covering the Indian financial market ecosystem:
+
+\begin{table}[H]
+\centering
+\caption{Data Sources and Coverage}
+\begin{tabular}{lllc}
+\toprule
+\textbf{Data Type} & \textbf{Source} & \textbf{Period} & \textbf{Frequency} \\
+\midrule
+Stock Prices & Yahoo Finance & 2010-2024 & Daily \\
+Sectoral Classification & NSE/BSE & Latest & Static \\
+Macroeconomic & FRED, RBI & 2010-2024 & Daily/Monthly \\
+Market Events & Manual Collection & 2010-2024 & Event-based \\
+\bottomrule
+\end{tabular}
+\label{tab:data_sources}
+\end{table}
+
+\subsection{Stock Market Data}
+
+\textbf{Universe:} We will analyze 131 NSE stocks, covering major companies across all sectors. The selection criteria include:
+\begin{itemize}
+    \item Minimum market capitalization threshold
+    \item Adequate trading liquidity (average daily volume)
+    \item Data availability for at least 70\% of the sample period
+    \item Representation across all major sectors
+\end{itemize}
+
+\textbf{Variables:}
+\begin{itemize}
+    \item \textit{Adjusted closing prices} from Yahoo Finance (adjusted for splits and dividends)
+    \item \textit{Log returns:} $r_t = \ln(P_t / P_{t-1})$ where $P_t$ is the adjusted close price
+    \item \textit{Trading volume} for liquidity analysis
+    \item \textit{Market capitalization} for weighting and importance metrics
+\end{itemize}
+
+\textbf{Sector Classification:}
+Stocks will be classified into sectors following the Global Industry Classification Standard (GICS):
+
+\begin{table}[H]
+\centering
+\caption{Sectoral Distribution (Expected)}
+\begin{tabular}{lc}
+\toprule
+\textbf{Sector} & \textbf{Approx. Count} \\
+\midrule
+Financial Services & 25 \\
+Information Technology & 15 \\
+Consumer Goods & 18 \\
+Healthcare \& Pharma & 12 \\
+Energy \& Power & 10 \\
+Industrials & 15 \\
+Materials & 10 \\
+Telecommunications & 5 \\
+Consumer Services & 12 \\
+Automobiles & 8 \\
+Others & 10 \\
+\bottomrule
+\end{tabular}
+\label{tab:sectors}
+\end{table}
+
+\subsection{Macroeconomic Variables}
+
+Following the final empirical implementation in the full paper and the broader literature on emerging market vulnerabilities \cite{Kaminsky1999,Sharma2020}, we focus on six core macro and sentiment variables:
+
+\begin{itemize}
+    \item \textbf{USD/INR Exchange Rate} (source: FRED/Yahoo Finance) – captures currency risk and export-sector sensitivity, especially for IT and import-dependent firms.
+    \item \textbf{Crude Oil (Brent) Price} (source: FRED/Yahoo Finance) – key driver of input costs, inflation, and trade balance for an oil-importing economy like India.
+    \item \textbf{India VIX} (source: NSE) – measures market-wide uncertainty and risk aversion in the Indian equity market.
+    \item \textbf{Gold Price} (source: FRED/Yahoo Finance) – proxy for safe-haven demand and flight-to-quality behavior during stress.
+    \item \textbf{Policy Rate (RBI Repo Rate)} (source: RBI/FRED) – summarizes the domestic monetary policy stance affecting funding conditions and credit costs.
+    \item \textbf{Consumer Price Index (CPI) Inflation} (source: RBI/FRED/MOSPI) – captures macroeconomic price stability and real purchasing power.
+\end{itemize}
+
+These six variables are used in the multi-layer network as the macro layer, enter Granger causality tests with sectoral returns, and help interpret the behavior of systemic risk indicators around major crisis events.
+
+\subsection{Market Events}
+
+We will manually compile significant market events that affected Indian markets:
+
+\begin{table}[H]
+\centering
+\caption{Key Market Events (Illustrative)}
+\begin{tabular}{ll}
+\toprule
+\textbf{Date} & \textbf{Event} \\
+\midrule
+Sep 2008 & Global Financial Crisis (Lehman collapse) \\
+May 2013 & Taper Tantrum (Fed announcement) \\
+Nov 2016 & Demonetization \\
+Mar 2020 & COVID-19 Lockdown \\
+Feb 2022 & Russia-Ukraine Conflict \\
+\bottomrule
+\end{tabular}
+\label{tab:events}
+\end{table}
+
+These events will serve as test cases for evaluating the early warning system and understanding shock propagation.
+
+\subsection{Data Preprocessing}
+
+\textbf{Handling Missing Data:}
+\begin{itemize}
+    \item Stocks with $>30\%$ missing data will be excluded
+    \item Forward-fill method for short gaps ($<5$ days)
+    \item Linear interpolation for longer gaps in macroeconomic variables (which are often reported at lower frequencies)
+\end{itemize}
+
+\textbf{Stationarity:}
+\begin{itemize}
+    \item Stock returns are inherently stationary (differenced prices)
+    \item Macroeconomic variables will be differenced or log-transformed as needed
+    \item Augmented Dickey-Fuller (ADF) test will confirm stationarity before analysis
+\end{itemize}
+
+\textbf{Alignment:}
+\begin{itemize}
+    \item All data aligned to common business days (NSE trading calendar)
+    \item Macroeconomic variables (monthly) will be forward-filled to daily frequency
+    \item Weekend/holiday adjustments applied consistently
+\end{itemize}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_data_collection_framework.png}
+\caption{Data Collection Framework: Overview of data sources and processing pipeline. Stock data from Yahoo Finance, sector classifications from NSE/BSE, and macroeconomic variables from FRED and RBI are integrated through a unified processing framework.}
+\label{fig:data_framework}
+\end{figure}
+
+% High-level summary of variables and their role in the analysis
+\begin{table}[H]
+\centering
+\caption{Summary of Key Data Blocks and Their Role in the Framework}
+\label{tab:data_roles}
+\begin{tabular}{p{3.0cm} p{3.5cm} p{7.0cm}}
+\toprule
+\textbf{Data Block} & \textbf{Main Variables} & \textbf{Role in Analysis} \\
+\midrule
+Stock Prices and Returns & Adjusted prices, log returns, volumes, market cap for 130+ NSE stocks & Core input for constructing return matrices, correlation matrices, and RMT-based spectral indicators ($\lambda_1$, participation ratio, absorption ratio); node attributes and edge weights in stock-layer networks. \\
+\midrule
+Sector Classification & GICS-based sector labels for each stock & Aggregation from stock layer to sector layer; used to study sectoral contagion, identify systemic hubs (e.g., Financial Services), and compare with international evidence on clustering. \\
+\midrule
+Macroeconomic Variables & USD/INR, Brent crude, Gold, India VIX, policy rate, GDP, CPI, FII/DII flows & Provide macro and sentiment context; used for Granger causality tests, cross-layer (macro–sector) linkages, and interpretation of market-wide stress episodes (e.g., oil shocks, volatility spikes). \\
+\midrule
+Benchmark Indices & NIFTY 50, NIFTY Bank, other sector indices & Serve as aggregate market and sector proxies; used to validate systemic risk indicators against index drawdowns and to anchor the definition of crisis periods. \\
+\midrule
+Event Labels & Dates and descriptions of major crises (GFC, Taper Tantrum, Demonetization, COVID-19, Russia–Ukraine) & Define stress windows for evaluating early-warning performance, align spikes in eigenvalues/network metrics with real-world events, and support case-study narratives. \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\section{Methodology}
+
+This section outlines the empirical methods that will be implemented in Stage 2 of the research. The methodology integrates three complementary approaches: Random Matrix Theory for noise filtering, Multi-Layer Networks for structural analysis, and Knowledge Graphs for interpretable representation.
+
+\subsection{Random Matrix Theory (RMT) Analysis}
+
+\subsubsection{Theoretical Foundation}
+
+Given a correlation matrix $C$ computed from $N$ assets over $T$ time periods, RMT predicts that if returns are purely random, the eigenvalue distribution follows the Marchenko-Pastur density:
+
+\begin{equation}
+\rho_{MP}(\lambda) = \frac{Q}{2\pi\sigma^2} \frac{\sqrt{(\lambda_{max} - \lambda)(\lambda - \lambda_{min})}}{\lambda}
+\end{equation}
+
+where $Q = T/N$ is the ratio of observations to variables, and:
+
+\begin{equation}
+\lambda_{min,max} = \sigma^2 \left(1 + \frac{1}{Q} \mp 2\sqrt{\frac{1}{Q}}\right)
+\end{equation}
+
+\subsubsection{Implementation Steps}
+
+\begin{enumerate}
+    \item \textbf{Compute Correlation Matrix:}
+    \begin{itemize}
+        \item Calculate Pearson correlation matrix $C$ from log returns
+        \item Use rolling windows of $T = 120$ trading days (consistent with the final empirical implementation) for time-varying analysis
+    \end{itemize}
+    
+    \item \textbf{Eigenvalue Decomposition:}
+    \begin{equation}
+    C = V \Lambda V^T
+    \end{equation}
+    where $\Lambda = \text{diag}(\lambda_1, \lambda_2, ..., \lambda_N)$ with $\lambda_1 \geq \lambda_2 \geq ... \geq \lambda_N$
+    
+    \item \textbf{Filter Noise:}
+    \begin{itemize}
+        \item Identify eigenvalues $\lambda_i > \lambda_{max}$ (market mode and sector modes)
+        \item Eigenvalues within $[\lambda_{min}, \lambda_{max}]$ represent random noise
+        \item Reconstruct cleaned correlation matrix: $C_{clean} = \sum_{\lambda_i > \lambda_{max}} \lambda_i v_i v_i^T$
+    \end{itemize}
+    
+    \item \textbf{Risk Metrics:}
+    \begin{itemize}
+        \item \textit{Largest eigenvalue} $\lambda_1$: captures market-wide coherence (higher during crises)
+        \item \textit{Participation ratio:} $PR = \left(\sum_i \lambda_i\right)^2 / \sum_i \lambda_i^2$ (measures risk diversification)
+        \item \textit{Absorption ratio:} Fraction of variance explained by top eigenvalues
+    \end{itemize}
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{fig_rmt_concept.png}
+\caption{Random Matrix Theory Concept: (Left) Marchenko-Pastur distribution showing theoretical bounds for random eigenvalues. Eigenvalues outside these bounds represent genuine market structure. (Right) Interpretation of eigenvalues: largest eigenvalue captures market mode, intermediate eigenvalues represent sector factors, and eigenvalues within MP bounds are filtered as noise.}
+\label{fig:rmt_concept}
+\end{figure}
+
+\subsection{Network Construction and Analysis}
+
+\subsubsection{Stock Correlation Network}
+
+\textbf{Node Definition:} Each stock represents a node.
+
+\textbf{Edge Definition:} Two stocks $i$ and $j$ are connected if their correlation exceeds a threshold:
+\begin{equation}
+A_{ij} = \begin{cases}
+|\rho_{ij}| & \text{if } |\rho_{ij}| > \tau \\
+0 & \text{otherwise}
+\end{cases}
+\end{equation}
+
+where $\tau$ is chosen to maintain a target network density (e.g., 10-20\%) or using statistical significance ($p < 0.05$).
+
+\subsubsection{Network Metrics}
+
+For each node $i$, we will compute:
+
+\begin{enumerate}
+    \item \textbf{Degree Centrality:}
+    \begin{equation}
+    DC_i = \sum_{j \neq i} \mathbb{1}(A_{ij} > 0)
+    \end{equation}
+    Interpretation: Number of significant correlations (local connectedness)
+    
+    \item \textbf{Betweenness Centrality:}
+    \begin{equation}
+    BC_i = \sum_{s \neq i \neq t} \frac{\sigma_{st}(i)}{\sigma_{st}}
+    \end{equation}
+    where $\sigma_{st}$ is the number of shortest paths from $s$ to $t$, and $\sigma_{st}(i)$ is the number passing through $i$.\\
+    Interpretation: Importance as a bridge in shock transmission
+    
+    \item \textbf{Eigenvector Centrality:}
+    \begin{equation}
+    EC_i = \frac{1}{\lambda_1} \sum_j A_{ij} EC_j
+    \end{equation}
+    Interpretation: Influence based on connections to other influential nodes
+    
+    \item \textbf{Clustering Coefficient:}
+    \begin{equation}
+    CC_i = \frac{2e_i}{k_i(k_i-1)}
+    \end{equation}
+    where $e_i$ is the number of triangles through node $i$, and $k_i$ is its degree.\\
+    Interpretation: Local cohesion (high clustering indicates sector grouping)
+\end{enumerate}
+
+\textbf{Network-Level Metrics:}
+\begin{itemize}
+    \item \textit{Average path length:} $APL = \frac{1}{N(N-1)} \sum_{i \neq j} d_{ij}$ (efficiency of contagion spread)
+    \item \textit{Network density:} $D = \frac{2|E|}{N(N-1)}$ where $|E|$ is the number of edges (overall connectedness)
+    \item \textit{Modularity:} Measures strength of sector-based community structure
+\end{itemize}
+
+\subsubsection{Multi-Layer Network Structure}
+
+The financial system will be represented as a multi-layer network $G = (V, E, L)$ where:
+\begin{itemize}
+    \item $V$ = set of nodes (stocks, sectors, macro variables, events)
+    \item $E$ = set of edges (relationships)
+    \item $L$ = set of layers (stock layer, sector layer, macro layer, event layer)
+\end{itemize}
+
+\textbf{Layers:}
+\begin{enumerate}
+    \item \textbf{Layer 1 - Stock Network:} Correlations among individual stocks
+    \item \textbf{Layer 2 - Sector Network:} Aggregated sectoral relationships
+    \item \textbf{Layer 3 - Macro Network:} Relationships among macroeconomic variables
+    \item \textbf{Cross-Layer Links:} Stock-to-sector (membership), sector-to-macro (sensitivity)
+\end{enumerate}
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_multilayer_architecture.png}
+\caption{Multi-Layer Network Architecture: Conceptual representation of the four-layer structure. Layer 1 contains individual stocks, Layer 2 aggregates to sectors, Layer 3 includes macroeconomic variables, and Layer 4 represents market events. Vertical dashed lines indicate cross-layer connections.}
+\label{fig:multilayer}
+\end{figure}
+
+\subsection{Knowledge Graph Construction}
+
+\subsubsection{KG Schema}
+
+The Knowledge Graph will consist of:
+
+\textbf{Entities:}
+\begin{itemize}
+    \item Stocks (e.g., RELIANCE.NS, TCS.NS)
+    \item Sectors (e.g., Financial Services, IT)
+    \item Macro variables (e.g., USD\_INR, Crude\_Oil)
+    \item Events (e.g., COVID-19, Demonetization)
+\end{itemize}
+
+\textbf{Relations:}
+\begin{itemize}
+    \item \texttt{belongs\_to}: Stock $\rightarrow$ Sector
+    \item \texttt{correlates\_with}: Stock $\leftrightarrow$ Stock (weighted by correlation)
+    \item \texttt{sensitive\_to}: Sector $\rightarrow$ Macro (based on economic theory)
+    \item \texttt{impacts}: Event $\rightarrow$ Entity (weighted by return magnitude)
+    \item \texttt{granger\_causes}: Variable $\rightarrow$ Variable (from Granger causality tests)
+\end{itemize}
+
+\subsubsection{KG Embedding}
+
+To enable computational reasoning, entity embeddings will be learned using:
+
+\textbf{Translation-based method (TransE):}
+\begin{equation}
+h + r \approx t
+\end{equation}
+where $h, r, t$ are vector representations of head entity, relation, and tail entity.
+
+Training objective (margin-based loss):
+\begin{equation}
+L = \sum_{(h,r,t) \in S} \sum_{(h',r,t') \in S'} \max(0, \gamma + d(h+r, t) - d(h'+r, t'))
+\end{equation}
+
+where $S$ is the set of true triples, $S'$ is corrupted triples, $d(\cdot, \cdot)$ is distance (e.g., L2), and $\gamma$ is the margin.
+
+\textbf{Alternative: Graph Convolutional Networks (GCN)} for node embeddings if TransE faces convergence issues.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.9\textwidth]{fig_knowledge_graph_schema.png}
+\caption{Knowledge Graph Schema: Conceptual representation showing entity types (Stock, Sector, Macro, Event) and their typed relationships (belongs\_to, correlates\_with, sensitive\_to, impacts, granger\_causes). This structure enables both machine reasoning and human interpretation of complex financial networks.}
+\label{fig:kg_schema}
+\end{figure}
+
+\subsection{Systemic Risk Indicators}
+
+We will compute the following indicators on rolling windows:
+
+\begin{enumerate}
+    \item \textbf{Market Coherence Index (MCI):}
+    \begin{equation}
+    MCI_t = \frac{\lambda_1(t)}{\text{median}(\lambda_1)}
+    \end{equation}
+    
+    \item \textbf{Average Correlation:}
+    \begin{equation}
+    \bar{\rho}_t = \frac{2}{N(N-1)} \sum_{i<j} |\rho_{ij}(t)|
+    \end{equation}
+    
+    \item \textbf{Network Density:}
+    \begin{equation}
+    D_t = \frac{\sum_{i<j} \mathbb{1}(|\rho_{ij}(t)| > \tau)}{N(N-1)/2}
+    \end{equation}
+    
+    \item \textbf{Volatility Cascade Score:}
+    \begin{equation}
+    VCS_t = \sum_{\text{sectors } s} \left(\frac{\sigma_s(t)}{\bar{\sigma}_s} - 1\right)^+
+    \end{equation}
+    where $(\cdot)^+ = \max(0, \cdot)$
+\end{enumerate}
+
+\subsection{Cross-Layer Contagion Analysis}
+
+\subsubsection{Granger Causality Tests}
+
+To establish directional relationships between macroeconomic variables and sectors, we will perform Vector Autoregression (VAR) based Granger causality:
+
+\textbf{Null Hypothesis:} Macro variable $X$ does not Granger-cause sector return $Y$
+
+\textbf{Test:} Fit two models:
+\begin{align}
+Y_t &= \sum_{i=1}^p \alpha_i Y_{t-i} + \epsilon_t \quad \text{(Restricted)} \\
+Y_t &= \sum_{i=1}^p \beta_i Y_{t-i} + \sum_{j=1}^q \gamma_j X_{t-j} + \eta_t \quad \text{(Unrestricted)}
+\end{align}
+
+\textbf{F-statistic:}
+\begin{equation}
+F = \frac{(RSS_R - RSS_U)/q}{RSS_U/(T-p-q-1)}
+\end{equation}
+
+where $RSS_R$ and $RSS_U$ are residual sums of squares. Reject null if $F > F_{critical}$ at chosen significance level.
+
+\textbf{Lag Selection:} Use AIC/BIC criteria, typically testing $p, q \in \{1, 5, 10, 21\}$ days.
+
+\subsubsection{Volatility Spillover Analysis}
+
+Following \textit{Diebold-2012}, we will decompose forecast error variance:
+\begin{equation}
+\theta_{ij}(H) = \frac{\sum_{h=0}^{H-1} (e_i' A_h \Sigma e_j)^2}{\sum_{h=0}^{H-1} (e_i' A_h \Sigma A_h' e_i)}
+\end{equation}
+
+where $\theta_{ij}(H)$ measures the fraction of $H$-step ahead forecast error variance in variable $i$ due to shocks in variable $j$.
+
+\textbf{Spillover Index:}
+\begin{equation}
+SI(H) = \frac{\sum_{i \neq j} \theta_{ij}(H)}{\sum_{i,j} \theta_{ij}(H)} \times 100
+\end{equation}
+
+\subsection{Early Warning System}
+
+\subsubsection{Signal Detection Framework}
+
+Define a \textbf{stress regime} as periods when market returns fall below $-2\sigma$ over a 5-day window.
+
+For each indicator $I_t$, define a signal when:
+\begin{equation}
+S_t = \mathbb{1}\left(I_t > \mu_I + k \cdot \sigma_I\right)
+\end{equation}
+
+where $\mu_I$ and $\sigma_I$ are historical mean and standard deviation, and $k \in \{1.5, 2, 2.5\}$ is a sensitivity parameter.
+
+\subsubsection{Evaluation Metrics}
+
+\textbf{Lead Time:} Days between signal and actual stress event
+
+\textbf{True Positive Rate (Sensitivity):}
+\begin{equation}
+TPR = \frac{\text{Correctly signaled crises}}{\text{Total crises}}
+\end{equation}
+
+\textbf{False Positive Rate:}
+\begin{equation}
+FPR = \frac{\text{False alarms}}{\text{Total non-crisis periods}}
+\end{equation}
+
+\textbf{Usefulness:} $U = TPR - 0.5 \times FPR$ (balances accuracy and noise)
+
+
+% % \newpage
+\bibliographystyle{apalike}
+\begin{thebibliography}{99}
+
+\bibitem{Allen2000}
+Allen, F., \& Gale, D. (2000). Financial contagion. \textit{Journal of Political Economy}, 108(1), 1-33.
+
+\bibitem{Laloux1999}
+Laloux, L., Cizeau, P., Bouchaud, J. P., \& Potters, M. (1999). Noise dressing of financial correlation matrices. \textit{Physical Review Letters}, 83(7), 1467.
+
+\bibitem{Plerou2002}
+Plerou, V., Gopikrishnan, P., Rosenow, B., Amaral, L. A. N., Guhr, T., \& Stanley, H. E. (2002). Random matrix approach to cross correlations in financial data. \textit{Physical Review E}, 65(6), 066126.
+
+\bibitem{Das2019}
+Das, S., \& Uppal, J. Y. (2019). Systemic risk and financial network analysis: Evidence from Indian equity market. \textit{Journal of Quantitative Economics}, 17(4), 833-858.
+
+\bibitem{Sharma2020}
+Sharma, C., \& Banerjee, A. K. (2021). Financial network topology during the COVID-19 pandemic in India. \textit{Economics Letters}, 208, 110078.
+
+\bibitem{Sinha2007}
+Sinha, S., \& Pan, R. K. (2007). Uncovering the internal structure of the Indian financial market using cross-correlation and random matrix theory. \textit{arXiv preprint} arXiv:0704.2115.
+
+\bibitem{Zheng2012}
+Zheng, Z., Podobnik, B., Feng, L., \& Li, B. (2012). Cross-correlation and crisis dynamics in US sector indices. Unpublished manuscript / working paper.
+
+\bibitem{Kulkarni2024}
+Kulkarni, S., Pharasi, H. K., Vijayaraghavan, S., Kumar, S., \& Samal, A. (2024). Investigation of Indian stock markets using topological data analysis and geometry-inspired network measures. \textit{Physica A: Statistical Mechanics and its Applications}, 634, 129492.
+
+\bibitem{Pawanesh2025}
+Pawanesh, P., Sharma, C., \& Sahni, N. (2025). Analyzing communicability and connectivity in the Indian stock market during crises. \textit{arXiv preprint} arXiv:2502.08242.
+
+\end{thebibliography}
+
+\end{document}
+

@@ -1,0 +1,62 @@
+# Core Data Science Libraries
+numpy>=1.24.0
+pandas>=2.0.0
+scipy>=1.10.0
+matplotlib>=3.7.0
+seaborn>=0.12.0
+plotly>=5.14.0
+
+# Financial Data
+yfinance>=0.2.28
+nsepy>=0.8
+pandas-datareader>=0.10.0
+
+# Network Analysis
+networkx>=3.1
+python-louvain>=0.16
+graph-tool>=2.45  # Optional, install separately if needed
+cdlib>=0.3.0  # Community detection
+
+# Random Matrix Theory
+scikit-learn>=1.3.0
+
+# Knowledge Graph
+neo4j>=5.12.0
+py2neo>=2021.2.3
+pykeen>=1.10.0
+torch>=2.0.0
+node2vec>=0.4.6
+
+# Multi-layer Networks
+pymnet>=0.1.0
+
+# Machine Learning
+xgboost>=1.7.0
+lightgbm>=4.0.0
+imbalanced-learn>=0.11.0
+
+# Statistics and Time Series
+statsmodels>=0.14.0
+arch>=6.2.0  # GARCH models
+
+# Utilities
+tqdm>=4.65.0
+joblib>=1.3.0
+python-dotenv>=1.0.0
+openpyxl>=3.1.0
+requests>=2.31.0
+beautifulsoup4>=4.12.0
+
+# Jupyter
+jupyter>=1.0.0
+ipykernel>=6.25.0
+ipywidgets>=8.1.0
+
+# Visualization
+pyvis>=0.3.2  # Interactive network visualization
+dash>=2.13.0  # Dashboard
+
+# Presentation Generation
+python-pptx>=0.6.21  # PowerPoint creation
+pillow>=10.0.0  # Image processing
+
